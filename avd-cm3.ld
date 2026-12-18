@@ -8,4 +8,9 @@ SECTIONS {
     .text ALIGN(0x100) : { *(.text*)   }
     .data    : { *(.data*)   }
     .rodata  : { *(.rodata*) }
+    .ARM.exidx : {
+      __exidx_start = .;
+      *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+      __exidx_end = .;
+    }
 }
